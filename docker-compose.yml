@@ -21,6 +21,8 @@ services:
       PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
     ports:
       - "${PGADMIN_PORT}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
 
   # metabase-app:
   #   image: metabase/metabase
@@ -35,8 +37,6 @@ services:
   #     MB_DB_HOST: postgres-db
   #   ports:
   #     - ${METABASE_PORT}:3000
-  #   volumes:
-  #     - ./metabase-data:/metabase-data
   #   depends_on:
   #     - postgres-db
   #   links:
@@ -45,5 +45,5 @@ services:
 volumes:
   pgdata:
     name: pgdata
-  # metabase-data:
-  #   name: metabase-data
+  pgadmin_data:
+    name: pgadmin_data
